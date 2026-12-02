@@ -2,6 +2,7 @@ import datetime
 import sys
 
 money_path = "store/money.txt"
+saved_path = "store/saved.txt"
 
 def Fround(num: float):
     # "financial round" that ensures a number is rounded to two digits and that those digits show
@@ -69,5 +70,22 @@ def RemoveMoney(deduct: float):
     current = GetMoney()
     with open(money_path, "w") as money:
         money.write(str(current - deduct))
+
+    pass
+
+def GetSavedMoney():
+    # get current week money
+
+    with open(saved_path, "r") as saved:
+        return float(saved.readlines()[0])
+
+    pass
+
+def UpdateSavedMoney(add: float):
+    # sets the total amount of money saved
+
+    current = GetSavedMoney()
+    with open(saved_path, "w") as saved:
+        saved.write(str(current - add))
 
     pass

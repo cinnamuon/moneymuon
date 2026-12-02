@@ -8,21 +8,21 @@ import parts.visuals as Visuals
 
 def HelpQuery():
     print(f"""
-        {Visuals.DisplayMessage("positive", False, "Help menu")}
-        Welcome to the help menu. Below are all the commands that are currently available in this version.
+{Visuals.DisplayMessage("positive", False, "Help menu")}
+Welcome to the help menu. Below are all the commands that are currently available in this version.
 
-        remove 
-            Moves you to the money removal menu.
-            This is where you enter how much you've spent.
+remove 
+    Moves you to the money removal menu.
+    This is where you enter how much you've spent.
 
-        {Visuals.DisplayMessage("info", False, "To get back to the main finance menu, please rerun this program.")}
-                """)
+{Visuals.DisplayMessage("info", False, "To get back to the main finance menu, please rerun this program.")}
+    """)
 
 def RemoveQuery(zones):
     print(f"""
-        {Visuals.DisplayMessage("positive", False, "Removal menu")}
-        Welcome to the removal menu. Every day, make sure you've kept track of how much you have spent.
-                """)
+{Visuals.DisplayMessage("positive", False, "Removal menu")}
+Welcome to the removal menu. Every day, make sure you've kept track of how much you have spent.
+    """)
 
     safe = zones[0]
     warning = zones[1]
@@ -38,6 +38,20 @@ def RemoveQuery(zones):
     elif Tools.GetMoney() > critical: zone = "critical"
     else: zone = "urgent"
     print(Visuals.DisplayMessage("alert", False, f"Heads up ! \tYour next zone is the {zone} zone.\n"))
+
+def SaveQuery():
+    print(f"""
+{Visuals.DisplayMessage("positive", False, "Save menu")}
+Welcome to the saving menu. Whenever you like, make a bet for how much you think you can save this week, and when you make the save, record it here.
+It's advised you only do this once a week. This save gets recorded the same as any other removal.
+    """)
+
+    deduct = float(input(Visuals.DisplayMessage("", True, "Please enter the amount you want to save")))
+
+    Tools.RemoveMoney(deduct)
+    Tools.UpdateSavedMoney(deduct)
+
+    print(f"\nGood job saving money! You now have £{Tools.Fround(Tools.GetMoney())} remaining.")
 
 if __name__ == "__main__":
 
