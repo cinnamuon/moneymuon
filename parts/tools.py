@@ -86,6 +86,6 @@ def UpdateSavedMoney(add: float):
 
     current = GetSavedMoney()
     with open(saved_path, "w") as saved:
-        saved.write(str(current - add))
+        saved.write(str(current + add))
 
     pass
